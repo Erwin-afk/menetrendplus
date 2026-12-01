@@ -3,111 +3,269 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Menetrend+ · Adatvédelem és támogatás</title>
+<meta name="description" content="A Menetrend+ adatvédelmi tájékoztatója és támogatási oldala. Privacy policy and support for Menetrend+.">
 <style>
-  :root { --navy: #16213A; --mint: #24C474; --sub: #5E6778; --bg: #F4F7F6; --line: #E3E8E6; }
+  :root {
+    --navy: #16213A; --mint: #24C474; --poster: #FFD21F; --on-poster: #14161A; --poster-sub: #4A4220;
+    --bg: #F4F7F6; --card: #FFFFFF; --text: #16213A; --body: #2A3550; --sub: #5E6778; --line: #E3E8E6; --link: #1F5FD6; --chip: #ECF0EF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #000000; --card: #1C1C1E; --text: #F2F4F7; --body: #D7DBE2; --sub: #9AA3B2; --line: #2C2C2E; --link: #5E9BFF; --chip: #2C2C2E; }
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--navy); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 48px 22px 80px; }
-  header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
-  .mark { width: 52px; height: 52px; border-radius: 14px; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 22px; }
-  .mark b, h1 b { color: var(--mint); }
-  h1 { font-size: 28px; margin: 0; letter-spacing: -0.5px; }
-  nav { font-size: 15px; color: var(--sub); }
-  nav a { color: var(--navy); }
-  h2 { font-size: 22px; margin: 40px 0 8px; letter-spacing: -0.3px; }
-  h3 { font-size: 17px; margin: 22px 0 4px; }
-  p, li { color: #2A3550; }
-  ul { padding-left: 20px; }
-  section { background: #fff; border-radius: 20px; padding: 6px 24px 18px; margin-top: 18px; }
-  .meta { color: var(--sub); font-size: 14px; }
-  a { color: #1F5FD6; }
-  hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 16px 72px; }
+  a { color: var(--link); }
+  a:focus-visible, .chip:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; border-radius: 8px; }
+
+  /* the poster: the same yellow sign the app uses for your own train */
+  .poster { background: var(--poster); color: var(--on-poster); border-radius: 28px; padding: 26px 24px 24px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 44px; height: 44px; border-radius: 12px; background: #16213A; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; letter-spacing: -0.5px; }
+  .mark b { color: var(--mint); font-size: 15px; align-self: flex-start; margin-top: 7px; }
+  .brand span { font-weight: 800; font-size: 21px; letter-spacing: -0.4px; }
+  .brand span b { color: #128A50; }
+  .poster h1 { font-size: 34px; line-height: 1.1; letter-spacing: -0.8px; margin: 22px 0 8px; }
+  .poster p { color: var(--poster-sub); margin: 0; font-size: 17px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip { display: inline-block; padding: 7px 14px; border-radius: 999px; background: var(--on-poster); color: var(--poster); font-weight: 700; font-size: 15px; text-decoration: none; }
+  .chip.alt { background: transparent; color: var(--on-poster); box-shadow: inset 0 0 0 1.5px var(--on-poster); }
+
+  h2 { font-size: 22px; letter-spacing: -0.3px; margin: 40px 4px 12px; }
+  .lang { margin-top: 56px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .card { background: var(--card); border-radius: 20px; overflow: hidden; }
+  .card + .card { margin-top: 12px; }
+  .pad { padding: 18px 20px; }
+  .pad p { margin: 0 0 10px; color: var(--body); }
+  .pad p:last-child { margin-bottom: 0; }
+  .short { display: grid; gap: 10px; }
+  .short div { display: flex; gap: 12px; align-items: flex-start; color: var(--body); }
+  .dot { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--mint); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 800; margin-top: 2px; }
+
+  /* who gets what: one row per service, like the app's settings rows */
+  .row { display: grid; grid-template-columns: 190px 1fr; gap: 6px 18px; padding: 16px 20px; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; }
+  .row h3 { margin: 0; font-size: 16px; line-height: 1.35; }
+  .row h3 small { display: block; font-weight: 500; color: var(--sub); font-size: 13px; margin-top: 2px; }
+  .row p { margin: 0; color: var(--body); font-size: 16px; }
+  .row p + p { margin-top: 6px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+
+  ul.list { margin: 0; padding: 4px 20px 6px 40px; }
+  ul.list li { color: var(--body); padding: 6px 0; }
+  .meta { color: var(--sub); font-size: 14px; margin: 6px 4px 0; }
+  footer { margin-top: 48px; text-align: center; color: var(--sub); font-size: 14px; }
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <div class="mark">M<b>+</b></div>
-    <div>
-      <h1>Menetrend<b>+</b></h1>
-      <nav><a href="#adatvedelem">Adatvédelem</a> · <a href="#tamogatas">Támogatás</a> · <a href="#privacy">Privacy (English)</a> · <a href="#support">Support</a></nav>
-    </div>
+
+  <header class="poster">
+    <div class="brand"><div class="mark" aria-hidden="true">M<b>+</b></div><span>Menetrend<b>+</b></span></div>
+    <h1>Adatvédelem és támogatás</h1>
+    <p>Nincs fiók, nincs hirdetés, nincs követés. Amit elmentesz, a telefonodon marad.</p>
+    <nav class="chips" aria-label="Tartalom / Contents">
+      <a class="chip" href="#adatvedelem">Adatvédelem</a>
+      <a class="chip" href="#tamogatas">Támogatás</a>
+      <a class="chip alt" href="#privacy" lang="en">English</a>
+    </nav>
   </header>
 
-  <section id="adatvedelem">
-    <h2>Adatvédelmi tájékoztató</h2>
-    <p class="meta">Hatályos: 2026. november 29.</p>
-    <p>A Menetrend+ nem kér regisztrációt, nem használ hirdetéseket, analitikát vagy követést, és nem ad el adatot senkinek. A beállításaid, kedvenceid, jegyeid és statisztikáid csak a telefonodon tárolódnak.</p>
+  <!-- ===================== MAGYAR ===================== -->
+  <section id="adatvedelem" aria-labelledby="hu-title">
+    <h2 id="hu-title">Adatvédelmi tájékoztató</h2>
+    <div class="card pad short">
+      <div><span class="dot" aria-hidden="true">✓</span><span>Nincs regisztráció, és nincs hirdetés, analitika vagy követés az alkalmazásban.</span></div>
+      <div><span class="dot" aria-hidden="true">✓</span><span>Adatot nem adunk el és nem adunk tovább senkinek. Saját szerverünk sincs: nincs hová gyűjteni.</span></div>
+      <div><span class="dot" aria-hidden="true">✓</span><span>Kedvenceid, utazásaid, jegyeid és statisztikáid csak a telefonodon vannak.</span></div>
+    </div>
 
-    <h3>Mit küld el az alkalmazás, és kinek</h3>
-    <ul>
-      <li><strong>Menetrendi keresések</strong> – a kiválasztott indulási és célállomás, illetve azok koordinátái, valamint a keresett időpont a MÁV-csoport nyilvános utastájékoztatási szerverére (mavplusz.hu) kerülnek, hogy útvonalat, indulásokat, késéseket és járműpozíciókat kapj vissza.</li>
-      <li><strong>Helyzeted</strong> – ha engedélyezed, a pozíciódat a „Jelenlegi helyzet” kereséshez, a közeli megállókhoz és a térképhez használjuk. A koordináták a fenti menetrendi szerverre és a címkereséshez a Photon szolgáltatásra (photon.komoot.io, OpenStreetMap-alapú) kerülnek. A helyzetedet nem tároljuk és nem követjük.</li>
-      <li><strong>Címkeresés</strong> – a beírt cím vagy helynév a Photon szolgáltatásra kerül.</li>
-      <li><strong>Naptárjavaslatok</strong> – csak ha bekapcsolod: a naptáradat a telefonon olvassuk, és csak az események helyszínének szövegét küldjük el a Photon szolgáltatásnak, hogy útvonalat javasolhassunk. Az esemény neve, résztvevői és egyéb adatai nem hagyják el a telefont.</li>
-      <li><strong>Alkalmazásfrissítések</strong> – az alkalmazás az Expo frissítési szerveréről tölt le javításokat; ehhez technikai adatok (például az alkalmazás verziója) kerülnek elküldésre.</li>
-      <li><strong>Térkép</strong> – iPhone-on a térképet az Apple Térkép jeleníti meg, az Apple adatvédelmi szabályai szerint.</li>
-    </ul>
+    <h2>Mit küld el az alkalmazás, és kinek</h2>
+    <div class="card">
+      <div class="row">
+        <h3>MÁV-csoport utastájékoztató<small>mavplusz.hu</small></h3>
+        <div>
+          <p>A keresett megállók és koordinátáik, a keresett időpont, a megálló, amelynek indulásait nézed, és a követett járatok azonosítója. Ebből kapod az útvonalakat, indulásokat, késéseket és járműpozíciókat.</p>
+          <p>A követett utazásokat, a zavarfigyelést és a járatfigyelőt az app a háttérben is frissíti ugyanitt. Az Apple Watch app közvetlenül innen kéri le a kiválasztott megállód indulásait.</p>
+        </div>
+      </div>
+      <div class="row">
+        <h3>Címkeresés<small>photon.komoot.io (OpenStreetMap)</small></h3>
+        <div>
+          <p>A beírt cím vagy helynév, és a kiindulási pontod koordinátái (ez lehet a jelenlegi helyzeted is), hogy a közeli találatok legyenek elöl.</p>
+          <p>Naptárjavaslatoknál (csak ha bekapcsolod) kizárólag az esemény helyszínének szövege. Az esemény neve, résztvevői és egyéb adatai nem hagyják el a telefont.</p>
+        </div>
+      </div>
+      <div class="row">
+        <h3>Időjárás érkezéskor<small>open-meteo.com</small></h3>
+        <p>Az úti cél állomásának kerekített koordinátái, hogy megmutassuk az időjárást az érkezésed idejére. A saját helyzetedet nem küldjük el.</p>
+      </div>
+      <div class="row">
+        <h3>Vásárlás és próbaidő<small>Apple App Store</small></h3>
+        <p>A Menetrend+ Pro egyszeri vásárlását és a 7 napos ingyenes próbaidőt teljes egészében az Apple kezeli. Mi nem látunk fizetési adatot, nevet vagy e-mail-címet: az app csak azt tudja meg, hogy a Pro a tiéd-e, illetve mikor indult a próbaidő.</p>
+      </div>
+      <div class="row">
+        <h3>Térkép<small>Apple Térkép</small></h3>
+        <p>iPhone-on a térképet az Apple Térkép jeleníti meg, az Apple adatvédelmi szabályai szerint.</p>
+      </div>
+      <div class="row">
+        <h3>Alkalmazásfrissítések<small>Expo (expo.dev)</small></h3>
+        <p>Az app innen tölti le a javításokat. Ehhez technikai adatok kerülnek elküldésre, például az alkalmazás és a rendszer verziója.</p>
+      </div>
+    </div>
 
-    <h3>Mi marad a telefonon</h3>
-    <ul>
-      <li>Kedvenc útvonalak és állomások, előzmények, otthon és munkahely címe</li>
-      <li>A jegytárcába tett fotók és PDF-ek (a fotókhoz csak az általad kiválasztott képekhez férünk hozzá)</li>
-      <li>Követett utazások, utazási statisztika és tanult késési adatok</li>
-      <li>Az értesítéseket és ébresztéseket a telefon helyben ütemezi</li>
-    </ul>
+    <h2>A helyzeted</h2>
+    <div class="card pad">
+      <p>Csak akkor használjuk, ha engedélyezed, és csak amíg az appot használod: a „Jelenlegi helyzet” kereséshez, a közeli megállókhoz és a térképhez. Nem tároljuk, nem követjük, és a háttérben sem kérjük le.</p>
+    </div>
 
-    <h3>Engedélyek</h3>
-    <p>Helymeghatározás, értesítések, naptár és fotók: mindegyik opcionális, és bármikor visszavonható az iPhone Beállítások alkalmazásában. Az alkalmazás törlésével minden helyben tárolt adat törlődik.</p>
+    <h2>Ami a telefonon marad</h2>
+    <div class="card">
+      <ul class="list">
+        <li>Kedvenc útvonalak és megállók, keresési előzmények, otthon, munkahely és további ingázások</li>
+        <li>Követett és korábbi utazások, statisztika, éves összefoglaló és a tanult késési adatok</li>
+        <li>A jegytárca fotói és PDF-jei (a fotókhoz csak az általad kiválasztott képekhez férünk hozzá)</li>
+        <li>A Pro beállításai: figyelt vonatok, témák, ikon, tervezési beállítások</li>
+        <li>Minden értesítést és ébresztést a telefon ütemez helyben; push-szerverünk nincs</li>
+        <li>A widgetek, az Élő tevékenység és az Apple Watch a telefonon belül vagy közvetlenül a párosított órával kapja meg az adatokat, nem egy szerveren át</li>
+      </ul>
+    </div>
 
-    <h3>Kapcsolat</h3>
-    <p>Kérdés esetén nyiss egy bejegyzést itt: <a href="https://github.com/Erwin-afk/menetrendplus/issues">github.com/Erwin-afk/menetrendplus/issues</a>.</p>
+    <h2>Amit te osztasz meg</h2>
+    <div class="card pad">
+      <p>Az érkezésed megosztása, az éves összefoglaló és a havi PDF-elszámolás a telefonodon készül, és csak oda jut el, ahová te elküldöd. Ha egy utazást a naptáradba mentesz, azt az iOS saját ablakában hagyod jóvá.</p>
+    </div>
+
+    <h2>Engedélyek</h2>
+    <div class="card pad">
+      <p>Helymeghatározás (használat közben), értesítések, naptár és fotók. Mindegyik opcionális, és bármikor visszavonható az iPhone Beállítások alkalmazásában.</p>
+    </div>
+
+    <h2>Az adataid törlése</h2>
+    <div class="card pad">
+      <p>Az appban: Beállítások → Adatok és adatvédelem. Itt törölheted a keresési és az utazási előzményeket, és nullázhatod a késési statisztikát. Az alkalmazás törlésével minden helyben tárolt adat törlődik. A Pro vásárlás az Apple ID-dhoz kötődik, és újratelepítés után visszaállítható.</p>
+    </div>
+
+    <h2>Kapcsolat</h2>
+    <div class="card pad">
+      <p>Fejlesztő: Nyisztor Ervin. Kérdés esetén nyiss egy bejegyzést itt: <a href="https://github.com/Erwin-afk/menetrendplus/issues">github.com/Erwin-afk/menetrendplus/issues</a>.</p>
+      <p>Ha a tájékoztató változik, itt frissítjük, és a dátum is változik.</p>
+    </div>
+    <p class="meta">Hatályos: 2026. december 1.</p>
   </section>
 
-  <section id="tamogatas">
-    <h2>Támogatás</h2>
-    <p>Hibát találtál, vagy ötleted van? Írd meg itt: <a href="https://github.com/Erwin-afk/menetrendplus/issues">github.com/Erwin-afk/menetrendplus/issues</a>.</p>
-    <p>A Menetrend+ független alkalmazás, nem a MÁV-csoport, a Volánbusz vagy a BKK terméke. Jegyvásárlással és utazási panaszokkal kapcsolatban a szolgáltatókhoz fordulj.</p>
+  <section id="tamogatas" aria-labelledby="hu-support">
+    <h2 id="hu-support">Támogatás</h2>
+    <div class="card pad">
+      <p>Hibát találtál, vagy ötleted van? Írd meg itt: <a href="https://github.com/Erwin-afk/menetrendplus/issues">github.com/Erwin-afk/menetrendplus/issues</a>. Az app verzióját a Beállítások alján találod.</p>
+      <p><strong>Pro vásárlás visszaállítása:</strong> Beállítások → Menetrend+ Pro → Vásárlás visszaállítása. Ugyanazzal az Apple ID-val kell bejelentkezve lenned.</p>
+      <p><strong>Próbaidő:</strong> 7 nap után magától lejár. Nem kell lemondani, és semmit nem von le.</p>
+      <p><strong>Visszatérítés:</strong> a vásárlásokat az Apple kezeli, visszatérítést a <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> oldalon kérhetsz.</p>
+      <p>A Menetrend+ független alkalmazás, nem a MÁV-csoport, a Volánbusz vagy a BKK terméke. Jegyvásárlással és utazási panaszokkal kapcsolatban a szolgáltatókhoz fordulj.</p>
+    </div>
   </section>
 
-  <hr>
+  <!-- ===================== ENGLISH ===================== -->
+  <div class="lang" lang="en">
+  <section id="privacy" aria-labelledby="en-title">
+    <h2 id="en-title">Privacy policy</h2>
+    <div class="card pad short">
+      <div><span class="dot" aria-hidden="true">✓</span><span>No account, and no ads, analytics or tracking in the app.</span></div>
+      <div><span class="dot" aria-hidden="true">✓</span><span>We never sell or share data. There's no server of our own, so there's nowhere to collect it.</span></div>
+      <div><span class="dot" aria-hidden="true">✓</span><span>Your favourites, trips, tickets and stats live only on your phone.</span></div>
+    </div>
 
-  <section id="privacy" lang="en">
-    <h2>Privacy policy</h2>
-    <p class="meta">Effective: 29 November 2026</p>
-    <p>Menetrend+ has no accounts, no ads, no analytics and no tracking, and never sells data. Your settings, favorites, tickets and stats are stored only on your phone.</p>
+    <h2>What the app sends, and to whom</h2>
+    <div class="card">
+      <div class="row">
+        <h3>MÁV Group passenger information<small>mavplusz.hu</small></h3>
+        <div>
+          <p>The stops you search for and their coordinates, the time you search for, the stop whose departures you're viewing, and the IDs of trains you follow. This returns journeys, departures, delays and vehicle positions.</p>
+          <p>Followed trips, disruption watch and line watch are also refreshed here in the background. The Apple Watch app fetches departures for your chosen stop from here directly.</p>
+        </div>
+      </div>
+      <div class="row">
+        <h3>Address search<small>photon.komoot.io (OpenStreetMap)</small></h3>
+        <div>
+          <p>The address or place name you type, and the coordinates of your starting point (which can be your current location), so nearby results come first.</p>
+          <p>For calendar suggestions (only if you turn them on), only the event's location text. Event titles, attendees and other details never leave the phone.</p>
+        </div>
+      </div>
+      <div class="row">
+        <h3>Weather on arrival<small>open-meteo.com</small></h3>
+        <p>The rounded coordinates of your destination station, to show the weather for your arrival time. Your own location is not sent.</p>
+      </div>
+      <div class="row">
+        <h3>Purchases and trial<small>Apple App Store</small></h3>
+        <p>The one-time Menetrend+ Pro purchase and the free 7-day trial are handled entirely by Apple. We never see payment details, your name or email: the app only learns whether you own Pro, and when your trial started.</p>
+      </div>
+      <div class="row">
+        <h3>Maps<small>Apple Maps</small></h3>
+        <p>On iPhone, maps are shown by Apple Maps under Apple's privacy policy.</p>
+      </div>
+      <div class="row">
+        <h3>App updates<small>Expo (expo.dev)</small></h3>
+        <p>The app downloads fixes from here, which receives technical data such as the app and system version.</p>
+      </div>
+    </div>
 
-    <h3>What the app sends, and to whom</h3>
-    <ul>
-      <li><strong>Timetable searches</strong> – your chosen origin and destination, their coordinates and the time you search for are sent to MÁV Group's public passenger information server (mavplusz.hu) to get journeys, departures, delays and vehicle positions.</li>
-      <li><strong>Your location</strong> – if you allow it, it's used for "Current location", nearby stops and the map. Coordinates go to the timetable server above and, for address search, to Photon (photon.komoot.io, based on OpenStreetMap). Your location is not stored or tracked.</li>
-      <li><strong>Address search</strong> – what you type is sent to Photon.</li>
-      <li><strong>Calendar suggestions</strong> – only if you turn them on: your calendar is read on the phone, and only the location text of events is sent to Photon to suggest a route. Event titles, attendees and other details never leave the phone.</li>
-      <li><strong>App updates</strong> – the app downloads fixes from Expo's update server, which receives technical data such as the app version.</li>
-      <li><strong>Maps</strong> – on iPhone, maps are shown by Apple Maps under Apple's privacy policy.</li>
-    </ul>
+    <h2>Your location</h2>
+    <div class="card pad">
+      <p>Used only if you allow it, and only while you use the app: for "Current location", nearby stops and the map. It's never stored, never tracked, and never requested in the background.</p>
+    </div>
 
-    <h3>What stays on your phone</h3>
-    <ul>
-      <li>Favorite routes and stations, history, home and work addresses</li>
-      <li>Photos and PDFs in the ticket wallet (the app only sees the photos you pick)</li>
-      <li>Tracked trips, travel stats and learned delay data</li>
-      <li>Notifications and wake-up alerts are scheduled on the phone</li>
-    </ul>
+    <h2>What stays on your phone</h2>
+    <div class="card">
+      <ul class="list">
+        <li>Favourite routes and stops, search history, home, work and extra commutes</li>
+        <li>Followed and past trips, stats, your year recap and learned delay data</li>
+        <li>Photos and PDFs in the ticket wallet (the app only sees the photos you pick)</li>
+        <li>Pro settings: watched trains, themes, icon, planner preferences</li>
+        <li>All notifications and wake-up alerts are scheduled on the phone; there's no push server</li>
+        <li>Widgets, Live Activities and the Apple Watch get their data inside the phone or directly from it, not through a server</li>
+      </ul>
+    </div>
 
-    <h3>Permissions</h3>
-    <p>Location, notifications, calendar and photos are all optional and can be revoked any time in iPhone Settings. Deleting the app deletes all data stored on the phone.</p>
+    <h2>What you share</h2>
+    <div class="card pad">
+      <p>Sharing your arrival, the year recap and the monthly PDF report are made on your phone and go only where you send them. Saving a trip to your calendar is confirmed by you in iOS's own window.</p>
+    </div>
 
-    <h3>Contact</h3>
-    <p>Questions: open an issue at <a href="https://github.com/Erwin-afk/menetrendplus/issues">github.com/Erwin-afk/menetrendplus/issues</a>.</p>
+    <h2>Permissions</h2>
+    <div class="card pad">
+      <p>Location (while using the app), notifications, calendar and photos. All are optional and can be revoked at any time in iPhone Settings.</p>
+    </div>
+
+    <h2>Deleting your data</h2>
+    <div class="card pad">
+      <p>In the app: Settings → Data and privacy. You can clear search and trip history and reset delay statistics there. Deleting the app removes everything stored on the phone. A Pro purchase belongs to your Apple ID and can be restored after reinstalling.</p>
+    </div>
+
+    <h2>Contact</h2>
+    <div class="card pad">
+      <p>Developer: Ervin Nyisztor. Questions: open an issue at <a href="https://github.com/Erwin-afk/menetrendplus/issues">github.com/Erwin-afk/menetrendplus/issues</a>.</p>
+      <p>If this policy changes, it's updated here along with the date.</p>
+    </div>
+    <p class="meta">Effective: 1 December 2026</p>
   </section>
 
-  <section id="support" lang="en">
-    <h2>Support</h2>
-    <p>Found a bug or have an idea? Tell us at <a href="https://github.com/Erwin-afk/menetrendplus/issues">github.com/Erwin-afk/menetrendplus/issues</a>.</p>
-    <p>Menetrend+ is an independent app and is not made by MÁV Group, Volánbusz or BKK. For tickets and travel complaints, contact the operators.</p>
+  <section id="support" aria-labelledby="en-support">
+    <h2 id="en-support">Support</h2>
+    <div class="card pad">
+      <p>Found a bug or have an idea? Tell us at <a href="https://github.com/Erwin-afk/menetrendplus/issues">github.com/Erwin-afk/menetrendplus/issues</a>. The app version is at the bottom of Settings.</p>
+      <p><strong>Restore Pro:</strong> Settings → Menetrend+ Pro → Restore purchase, signed in with the same Apple ID.</p>
+      <p><strong>Trial:</strong> it ends by itself after 7 days. Nothing to cancel, nothing charged.</p>
+      <p><strong>Refunds:</strong> purchases are handled by Apple; request a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+      <p>Menetrend+ is an independent app, not made by MÁV Group, Volánbusz or BKK. For tickets and travel complaints, contact the operators.</p>
+    </div>
   </section>
+  </div>
+
+  <footer>Menetrend+ · Nyisztor Ervin</footer>
 </main>
 </body>
 </html>
